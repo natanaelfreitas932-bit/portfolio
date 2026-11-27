@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="PortfÃ³lio de Nael Designer: design para redes sociais e identidade visual.">
+<meta name="theme-color" content="#070707">
+<meta property="og:title" content="Nael Designer">
+<meta property="og:description" content="Design para redes sociais e identidade visual.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23070707'/%3E%3Cpath d='M9 23V9h3l8 10V9h3v14h-3l-8-10v10z' fill='%23fff'/%3E%3Crect x='25' y='9' width='2' height='14' fill='%23ff2a2a'/%3E%3C/svg%3E"><title>Nael Designer</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)} body{margin:0}
+  /* Layout: a measured technical grid on black; red is used only for signals (cursor, index, active, hover) */
+  :root{
+    --bg:#070707; --panel:#0e0e0f; --line:#1c1c1e; --line-2:#2a2a2d;
+    --ink:#f4f4f5; --soft:#a8a8ad; --muted:#6c6c72;
+    --red:#ff2a2a; --red-dim:rgba(255,42,42,.14);
+    --display:"Space Grotesk",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:var(--display);-webkit-font-smoothing:antialiased;
+    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:80px 80px;background-position:-1px -1px;background-attachment:fixed}
+  .wrap{max-width:1240px;margin:0 auto;padding-block:0;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+  .wrap > *{min-width:0}
+  a{color:inherit;text-decoration:none}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+  .mono{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+
+  /* Top bar */
+  .bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(7,7,7,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:21;background:var(--bg)}
+  .bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
+  .logo{font-family:var(--mono);font-size:14px;font-weight:500;letter-spacing:.04em}
+  .logo b{color:var(--red);font-weight:500}
+  .status{display:flex;align-items:center;gap:10px;color:var(--soft)}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 var(--red);animation:ping 2s infinite}
+  .bar nav a{color:var(--soft);transition:color .2s}
+  .bar nav a:hover{color:var(--red)}
+
+  /* Hero */
+  .hero{padding:110px 0 80px;position:relative}
+  .hero .meta{display:flex;gap:28px;flex-wrap:wrap;color:var(--muted);margin-bottom:36px}
+  .hero .meta span::before{content:"+ ";color:var(--red)}
+  .hero h1{font-weight:300;font-size:clamp(64px,13vw,188px);line-height:.88;letter-spacing:-.045em}
+  .hero h1 .l2{display:block;font-weight:700}
+  .cursor{display:inline-block;width:.09em;height:.78em;background:var(--red);margin-left:.06em;vertical-align:-.02em;animation:blink 1.05s steps(1) infinite}
+  .hero p{margin-top:36px;max-width:460px;color:var(--soft);font-size:18px;line-height:1.55}
+  .corner{position:absolute;width:18px;height:18px;border-color:var(--red);border-style:solid}
+  .corner.tl{top:70px;left:max(20px,env(safe-area-inset-left,0px));border-width:1px 0 0 1px}
+  .corner.br{bottom:40px;right:max(20px,env(safe-area-inset-right,0px));border-width:0 1px 1px 0}
+
+  /* Filters */
+  .tools{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;padding:28px 0;border-top:1px solid var(--line-2)}
+  .tools h2{font-weight:400;font-size:28px;letter-spacing:-.02em}
+  .tools h2 small{font-family:var(--mono);font-size:12px;color:var(--red);margin-left:10px;vertical-align:super}
+  .filters{display:flex;gap:8px;flex-wrap:wrap}
+  .filters button{font:inherit;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;
+    background:transparent;color:var(--soft);border:1px solid var(--line-2);padding:9px 14px;cursor:pointer;transition:.2s}
+  .filters button:hover{color:var(--ink);border-color:var(--soft)}
+  .filters button[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#000}
+
+  /* Grid */
+  html,body{overflow-x:hidden;max-width:100%}
+  .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding-bottom:120px}
+  .work .frame img{object-position:center top;max-width:100%}
+  .work{min-width:0;position:relative;background:var(--panel);border:1px solid var(--line);cursor:pointer;
+    display:flex;flex-direction:column;text-align:left;font:inherit;color:inherit;padding:0;transition:border-color .25s,transform .25s}
+  .work.wide{grid-column:span 8}
+  .work .frame{position:relative;aspect-ratio:4/5;overflow:hidden;background:#0b0b0c;max-width:100%}
+  .work.wide .frame{aspect-ratio:auto;flex:1;min-height:100%}
+  .work.wide{display:grid;grid-template-rows:1fr auto}
+  .work img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1),filter .4s}
+  .work:hover{border-color:var(--red)}
+  .work:hover img{transform:scale(1.04)}
+  .work .frame::after{content:"";position:absolute;left:0;right:0;height:2px;top:-2px;background:var(--red);box-shadow:0 0 18px var(--red);opacity:0}
+  .work:hover .frame::after{animation:scan 1.1s ease-out}
+  .work .info{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 16px;border-top:1px solid var(--line)}
+  .work .info h3{font-weight:500;font-size:17px;letter-spacing:-.01em}
+  .work .info .mono{color:var(--muted);font-size:11px;white-space:nowrap}
+  .work .idx{position:absolute;top:12px;left:12px;z-index:2;font-family:var(--mono);font-size:11px;color:var(--ink);background:rgba(0,0,0,.6);padding:4px 7px;border:1px solid var(--line-2)}
+  .work .idx b{color:var(--red);font-weight:500}
+  .work[hidden]{display:none!important}
+
+  /* Placeholder art (shown until a real image is set) */
+  .ph{position:absolute;inset:0;display:grid;place-items:center;
+    background:
+      radial-gradient(circle at 70% 30%,var(--red-dim),transparent 55%),
+      repeating-linear-gradient(0deg,transparent 0 23px,var(--line) 23px 24px),
+      repeating-linear-gradient(90deg,transparent 0 23px,var(--line) 23px 24px),#0b0b0c}
+  .ph span{font-family:var(--display);font-weight:700;font-size:clamp(60px,9vw,120px);letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1px var(--line-2)}
+  .ph em{position:absolute;bottom:12px;right:12px;font-style:normal;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--red);text-transform:uppercase}
+
+  /* Contact */
+  .contact{border-top:1px solid var(--line-2);padding:100px 0 60px}
+  .contact .mono{color:var(--red)}
+  .contact h2{font-weight:300;font-size:clamp(44px,8vw,112px);letter-spacing:-.04em;line-height:.95;margin:20px 0 48px}
+  .contact h2 b{font-weight:700}
+  .links{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line-2);border:1px solid var(--line-2)}
+  .links a,.links div{background:var(--bg);padding:26px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;transition:background .25s}
+  .links a:hover{background:var(--red);color:#000}
+  .links a:hover .mono{color:#000}
+  .links .mono{color:var(--muted)}
+  .links strong{font-weight:500;font-size:clamp(16px,2.2vw,22px);word-break:break-word}
+  .arrow{font-family:var(--mono);transition:transform .25s}
+  .links a:hover .arrow{transform:translate(4px,-4px)}
+  footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:40px 0;color:var(--muted)}
+
+  /* Lightbox */
+  .lb{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.94);display:flex;flex-direction:column;
+    padding:calc(env(safe-area-inset-top,0px) + 16px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 16px) max(16px,env(safe-area-inset-left,0px))}
+  [hidden],.lb[hidden]{display:none!important}
+  .lb-top{display:flex;justify-content:space-between;align-items:center;gap:16px;color:var(--soft);padding-bottom:14px;border-bottom:1px solid var(--line-2)}
+  .lb-top h3{font-weight:500;font-size:18px;color:var(--ink)}
+  .lb-stage{flex:1;display:grid;place-items:center;min-height:0;padding:20px 0;position:relative}
+  .lb-stage img{width:auto;height:auto;max-width:100%;max-height:calc(100vh - 190px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));object-fit:contain;border:1px solid var(--line-2)}
+  .lb-stage .ph{position:relative;width:min(70vh,90%);aspect-ratio:4/5;border:1px solid var(--line-2)}
+  .lb button{font:inherit;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;background:transparent;color:var(--ink);border:1px solid var(--line-2);padding:10px 14px;cursor:pointer}
+  .lb button:hover{border-color:var(--red);color:var(--red)}
+  .lb-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:14px;border-top:1px solid var(--line-2);color:var(--muted)}
+
+  @keyframes blink{50%{opacity:0}}
+  @keyframes ping{0%{box-shadow:0 0 0 0 rgba(255,42,42,.6)}80%,100%{box-shadow:0 0 0 10px rgba(255,42,42,0)}}
+  @keyframes scan{0%{top:-2px;opacity:1}100%{top:100%;opacity:0}}
+  @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+  .hero .meta{animation:rise .7s ease both}
+  .hero h1{animation:rise .9s .1s ease both}
+  .hero p{animation:rise .9s .25s ease both}
+  .work{animation:rise .7s ease both}
+
+  .work .info h3{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+  .work .info{min-width:0}
+  @media (max-width:1000px){ .grid{grid-template-columns:repeat(3,minmax(0,1fr))} }
+  @media (max-width:760px){
+    body{background-attachment:scroll;background-size:56px 56px}
+    .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .work .info{flex-direction:column;align-items:flex-start;gap:2px;padding:10px 12px}
+    .work .info h3{font-size:14px;max-width:100%}
+    .work .info .mono{white-space:normal;font-size:10px;line-height:1.4}
+    .work .idx{top:8px;left:8px;font-size:10px}
+    .work:hover{transform:none}
+    .tools{align-items:flex-start;flex-direction:column}
+    .filters{flex-wrap:nowrap;overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
+    .filters::-webkit-scrollbar{display:none}
+    .filters button{flex:0 0 auto;white-space:nowrap}
+    .hero h1{font-size:clamp(52px,17vw,96px)}
+    .hero .meta{gap:8px 18px}
+    .contact h2{font-size:clamp(36px,11vw,64px)}
+    .lb-nav button{padding:10px 12px}
+  }
+  @media (max-width:560px){
+    .links{grid-template-columns:1fr}
+    .status span{display:none}
+    .hero{padding:80px 0 60px}
+  }
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="bar">
+  <div class="wrap">
+    <a class="logo" href="#top">NAEL<b>/</b>DESIGNER</a>
+    <div class="status mono"><i class="dot"></i><span>Disponível para projetos</span></div>
+    <nav class="mono"><a href="#contato">Contato</a></nav>
+  </div>
+</div>
+
+<section class="hero" id="top">
+  <i class="corner tl"></i><i class="corner br"></i>
+  <div class="wrap">
+    <div class="meta mono"><span>Portfólio 2026</span><span id="count">00 artes</span><span id="clients">00 clientes</span><span>Brasil</span></div>
+    <h1>Nael<span class="l2">Designer<i class="cursor"></i></span></h1>
+    <p>Design para redes sociais e identidade visual.</p>
+  </div>
+</section>
+
+<section class="wrap" id="trabalhos">
+  <div class="tools">
+    <h2>Trabalhos<small id="count2">00</small></h2>
+    <div class="filters" id="filters" role="group" aria-label="Filtrar trabalhos"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="contact" id="contato">
+  <div class="wrap">
+    <div class="mono">// Contato</div>
+    <h2>Tem um projeto?<br><b>Vamos conversar.</b></h2>
+    <div class="links">
+      <a href="https://wa.me/5584921486106?text=Ol%C3%A1%20Nael%2C%20vi%20seu%20portf%C3%B3lio%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener">
+        <span><span class="mono">WhatsApp</span><br><strong>+55 84 92148-6106</strong></span><span class="arrow">↗</span>
+      </a>
+      <div>
+        <span><span class="mono">E-mail</span><br><strong>natanaelfreitas932@gmail.com</strong></span>
+      </div>
+    </div>
+    <footer class="mono"><span>© 2026 Nael Designer</span><span>Feito com código</span></footer>
+  </div>
+</section>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-labelledby="lb-title">
+  <div class="lb-top">
+    <div><span class="mono" id="lb-meta"></span><h3 id="lb-title"></h3></div>
+    <button type="button" id="lb-close">Fechar ✕</button>
+  </div>
+  <div class="lb-stage" id="lb-stage"></div>
+  <div class="lb-nav">
+    <button type="button" id="lb-prev">← Anterior</button>
+    <span class="mono" id="lb-pos"></span>
+    <button type="button" id="lb-next">Próximo →</button>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   SEUS TRABALHOS
+   Coloque as imagens na pasta "trabalhos/" e preencha "img".
+   Enquanto "img" estiver vazio, aparece um quadro de exemplo.
+   wide: true deixa o trabalho com o dobro da largura.
+   ========================================================= */
+/* Cada arte tem 2 versões em img/: thumb/ (leve, para a grade) e full/ (para ampliar).
+   Para adicionar: rode o otimizador e acrescente uma linha aqui. */
+var WORKS = [
+  { file: "mafs-prensa",               title: "A gente prensa, o sabor expande", client: "Mafs",                 type: "Gastronomia" },
+  { file: "janaina-go-lifting",        title: "Protocolo Go Lifting",           client: "Janaina Quintana",     type: "Beleza & Estética" },
+  { file: "win-leiloes-como-funciona", title: "Como funcionam os leilões",      client: "Win Leilões",          type: "Leilões" },
+  { file: "jack-bulls-sabor",          title: "O sabor te prende",              client: "Jack Bulls",           type: "Gastronomia" },
+  { file: "brazilian-wax-thankful",    title: "Thankful for you",               client: "Brazilian Wax by Andreia", type: "Beleza & Estética" },
+  { file: "quirk-filmmaker",           title: "Procura-se filmmaker",           client: "Quirk",                type: "Marketing" },
+  { file: "win-leiloes-oportunidades-investimento", title: "Grandes oportunidades de investimento", client: "Win Leilões", type: "Leilões" },
+  { file: "mafs-combo",                title: "Vai um combo hoje?",             client: "Mafs",                 type: "Gastronomia" },
+  { file: "estetica-upgrade-3-1",      title: "Campanha Upgrade 3+1",           client: "Harmonização facial",  type: "Beleza & Estética", stories: true },
+  { file: "tanoa-feijoada-copa",       title: "Feijoada + final da Copa",       client: "Tanoa",                type: "Gastronomia", stories: true },
+  { file: "win-leiloes-preciso-pagar", title: "Preciso pagar para participar?", client: "Win Leilões",          type: "Leilões" },
+  { file: "win-leiloes-carros-40",     title: "Carros até 40% abaixo da tabela", client: "Win Leilões",         type: "Leilões" },
+  { file: "mafs-lendario",             title: "O sabor é lendário",             client: "Mafs",                 type: "Gastronomia" },
+  { file: "brazilian-wax-4-6-weeks",   title: "4 to 6 weeks",                   client: "Brazilian Wax by Andreia", type: "Beleza & Estética" },
+  { file: "jack-bulls-terapia",        title: "Burguer terapia",                client: "Jack Bulls",           type: "Gastronomia" },
+  { file: "janaina-especializacao",    title: "Mês da especialização",          client: "Janaina Quintana",     type: "Beleza & Estética" },
+  { file: "win-leiloes-oportunidade-real", title: "Oportunidade real no mercado imobiliário", client: "Win Leilões", type: "Leilões" },
+  { file: "mafs-batata",               title: "Batata comum? Aqui não existe",  client: "Mafs",                 type: "Gastronomia" },
+  { file: "win-leiloes-motos-40",      title: "Motos até 40% abaixo da tabela", client: "Win Leilões",          type: "Leilões" },
+  { file: "mafs-dieta",                title: "Deixa a dieta pra amanhã",       client: "Mafs",                 type: "Gastronomia" },
+  { file: "mafs-verdadeiro-prensado",  title: "O verdadeiro prensado",          client: "Mafs",                 type: "Gastronomia" },
+  { file: "mafs-vem-provar",           title: "Vem provar",                     client: "Mafs",                 type: "Gastronomia" },
+  { file: "mafs-inauguracao",          title: "Como pedir na inauguração",      client: "Mafs",                 type: "Gastronomia" },
+  { file: "mafs-delivery-on",          title: "Estamos on",                     client: "Mafs",                 type: "Gastronomia" },
+  { file: "win-leiloes-imoveis-datas", title: "Leilões de imóveis",             client: "Win Leilões",          type: "Leilões" },
+  { file: "win-leiloes-2a-praca",      title: "Leilão de imóveis, 2ª praça",    client: "Win Leilões",          type: "Leilões" },
+  { file: "win-leiloes-tipos-de-lance", title: "Lance inicial, mínimo e condicional", client: "Win Leilões",    type: "Leilões" },
+  { file: "win-leiloes-sistema-lances", title: "Como funciona o sistema de lances", client: "Win Leilões",      type: "Leilões" },
+  { file: "win-leiloes-sucatas",       title: "Quem pode comprar sucatas?",     client: "Win Leilões",          type: "Leilões" },
+  { file: "win-leiloes-ja-participou", title: "Você já participou de um leilão?", client: "Win Leilões",        type: "Leilões" },
+  { file: "win-leiloes-carros-40-kwid", title: "Carros com até 40% off",        client: "Win Leilões",          type: "Leilões" },
+];
+
+(function(){
+  var grid = document.getElementById('grid'), filters = document.getElementById('filters');
+  var pad = function(n){ return (n < 10 ? '0' : '') + n; };
+  document.getElementById('count').textContent = pad(WORKS.length) + ' artes';
+  document.getElementById('count2').textContent = pad(WORKS.length);
+
+  var clients = WORKS.map(function(w){ return w.client; }).filter(function(c, i, a){ return a.indexOf(c) === i; }).length;
+  document.getElementById('clients').textContent = pad(clients) + ' clientes';
+
+  function art(w, i, big){
+    if (w.file) {
+      var im = document.createElement('img');
+      im.src = 'img/' + (big ? 'full/' : 'thumb/') + w.file + '.webp';
+      im.alt = w.title + ' — ' + w.client;
+      im.width = big ? 1080 : 560; im.height = Math.round(im.width * (w.stories ? 1920 : 1350) / 1080);
+      im.decoding = 'async'; if (!big) im.loading = 'lazy';
+      return im;
+    }
+    var ph = document.createElement('div'); ph.className = 'ph';
+    ph.innerHTML = '<span>' + pad(i + 1) + '</span><em>Exemplo</em>';
+    return ph;
+  }
+
+  WORKS.forEach(function(w, i){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'work' + (w.wide ? ' wide' : '');
+    b.dataset.type = w.type; b.dataset.i = i; b.style.animationDelay = Math.min(i, 8) * 60 + 'ms';
+    if (w.stories) b.classList.add('stories');
+    var f = document.createElement('div'); f.className = 'frame'; f.appendChild(art(w, i));
+    var idx = document.createElement('span'); idx.className = 'idx'; idx.innerHTML = '<b>' + pad(i + 1) + '</b> / ' + pad(WORKS.length);
+    f.appendChild(idx);
+    var info = document.createElement('div'); info.className = 'info';
+    info.innerHTML = '<h3></h3><span class="mono"></span>';
+    info.querySelector('h3').textContent = w.title;
+    info.querySelector('.mono').textContent = w.client + ' · ' + w.type;
+    b.appendChild(f); b.appendChild(info);
+    b.addEventListener('click', function(){ open(i); });
+    grid.appendChild(b);
+  });
+
+  var types = ['Todos'].concat(WORKS.map(function(w){ return w.type; }).filter(function(t, i, a){ return a.indexOf(t) === i; }));
+  types.forEach(function(t, i){
+    var btn = document.createElement('button'); btn.type = 'button'; btn.textContent = t;
+    btn.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+    btn.addEventListener('click', function(){
+      filters.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed', 'false'); });
+      btn.setAttribute('aria-pressed', 'true');
+      grid.querySelectorAll('.work').forEach(function(card){ card.hidden = !(t === 'Todos' || card.dataset.type === t); });
+    });
+    filters.appendChild(btn);
+  });
+
+  // Lightbox
+  var lb = document.getElementById('lb'), stage = document.getElementById('lb-stage'), cur = 0, last = null;
+  function visible(){ return Array.prototype.filter.call(grid.querySelectorAll('.work'), function(c){ return !c.hidden; }).map(function(c){ return +c.dataset.i; }); }
+  function render(){
+    var w = WORKS[cur], list = visible(), pos = list.indexOf(cur);
+    document.getElementById('lb-title').textContent = w.title;
+    document.getElementById('lb-meta').textContent = w.client + ' · ' + w.type;
+    document.getElementById('lb-pos').textContent = pad(pos + 1) + ' / ' + pad(list.length);
+    stage.innerHTML = ''; stage.appendChild(art(w, cur, true));
+  }
+  function open(i){ last = document.activeElement; cur = i; render(); lb.hidden = false; document.body.style.overflow = 'hidden'; document.getElementById('lb-close').focus(); }
+  function close(){ lb.hidden = true; document.body.style.overflow = ''; if (last) last.focus(); }
+  function step(d){ var list = visible(), p = list.indexOf(cur); cur = list[(p + d + list.length) % list.length]; render(); }
+  document.getElementById('lb-close').onclick = close;
+  document.getElementById('lb-prev').onclick = function(){ step(-1); };
+  document.getElementById('lb-next').onclick = function(){ step(1); };
+  lb.addEventListener('click', function(e){ if (e.target === lb || e.target === stage) close(); });
+  document.addEventListener('keydown', function(e){
+    if (lb.hidden) return;
+    if (e.key === 'Escape') close(); else if (e.key === 'ArrowRight') step(1); else if (e.key === 'ArrowLeft') step(-1);
+  });
+})();
+</script>
+
+</body>
+</html>
